@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Importar estilos do highlight.js para syntax highlighting */
+@import 'highlight.js/styles/github-dark.css';
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-50;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 dark:bg-gray-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 dark:bg-gray-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400 dark:bg-gray-500;
+}
+
+/* Prose styling for message content */
+.prose {
+  @apply max-w-none text-base leading-relaxed;
+}
+
+.prose p {
+  @apply mb-3 last:mb-0;
+}
+
+/* Estilos para código inline */
+.prose code {
+  @apply bg-gray-200 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm font-mono;
+  @apply text-pink-600 dark:text-pink-400;
+}
+
+/* Estilos para blocos de código */
+.prose pre {
+  @apply bg-gray-900 p-4 rounded-lg overflow-x-auto my-4;
+  @apply border border-gray-700;
+}
+
+.prose pre code {
+  @apply bg-transparent p-0 text-gray-100;
+  @apply text-sm leading-relaxed;
+}
+
+/* Estilos para listas */
+.prose ul,
+.prose ol {
+  @apply my-2 space-y-1;
+}
+
+.prose li {
+  @apply leading-relaxed;
+}
+
+/* Estilos para links */
+.prose a {
+  @apply text-blue-600 dark:text-blue-400 hover:underline;
+  @apply font-medium;
+}
+
+/* Estilos para blockquotes */
+.prose blockquote {
+  @apply border-l-4 border-blue-500 pl-4 italic my-3;
+  @apply text-gray-700 dark:text-gray-300;
+}
+
+/* Estilos para tabelas */
+.prose table {
+  @apply w-full my-4 text-sm;
+}
+
+.prose th {
+  @apply bg-gray-200 dark:bg-gray-800 font-semibold text-left px-3 py-2;
+}
+
+.prose td {
+  @apply border-t border-gray-200 dark:border-gray-700 px-3 py-2;
+}
+
+/* Estilos para títulos dentro das mensagens */
+.prose h1 {
+  @apply text-2xl font-bold mt-4 mb-2;
+}
+
+.prose h2 {
+  @apply text-xl font-bold mt-3 mb-2;
+}
+
+.prose h3 {
+  @apply text-lg font-semibold mt-2 mb-1;
+}
+
+/* Estilos para separadores */
+.prose hr {
+  @apply my-4 border-gray-300 dark:border-gray-600;
+}
+
+/* Ajustes específicos para mensagens do assistente */
+.dark .prose {
+  @apply text-gray-100;
+}
+
+/* Scroll suave para blocos de código */
+.prose pre::-webkit-scrollbar {
+  height: 6px;
+}
+
+.prose pre::-webkit-scrollbar-track {
+  @apply bg-gray-800;
+}
+
+.prose pre::-webkit-scrollbar-thumb {
+  @apply bg-gray-600 rounded-full;
+}
+
+/* Animation for loading dots */
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-bounce {
+  animation: bounce 1s infinite;
+}
+
+/* Smooth transitions */
+button, a, input, textarea {
+  @apply transition-colors duration-200;
+}

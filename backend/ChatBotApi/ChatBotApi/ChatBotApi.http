@@ -1,0 +1,6 @@
+@ChatBotApi_HostAddress = http://localhost:5229
+
+GET {{ChatBotApi_HostAddress}}/scalar/v1
+Accept: application/json
+
+###
